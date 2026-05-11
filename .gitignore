@@ -1,0 +1,6 @@
+temporary screenshots/
+www.nationalgeographic.com_.png
+.claude/
+__pycache__/
+*.pyc
+.DS_Store

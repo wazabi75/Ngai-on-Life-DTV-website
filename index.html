@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngai on Life | Travel, Wellness, Mindset & Life Experiences</title>
+  <meta name="description" content="Henry Ngai's personal brand blending travel, wellness, mindset, and life experiences into storytelling. Real stories about starting over at 40 and choosing yourself.">
+  <meta name="author" content="Henry Ngai">
+  <meta name="keywords" content="travel, wellness, mindset, Japan travel, Thailand, personal development, ADHD, eczema healing, life at 40">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,600;1,9..144,700;1,9..144,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── RESET & BASE ────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: #141C2B;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ─── CSS VARIABLES ───────────────────────────────────────── */
+    :root {
+      --primary:       #F5924E;
+      --primary-dark:  #C96B2A;
+      --primary-light: #FBBF7C;
+      --dark:          #141C2B;
+      --dark-2:        #1E2A3B;
+      --accent:        #1E2A3B;
+      --accent-fg:     #E8EDF4;
+      --warm-peach:    #FDF0E6;
+      --warm-peach-2:  #F5E6D3;
+      --sage:          #7A9E7E;
+      --terracotta:    #B85C38;
+      --white:         #FFFFFF;
+      --bg:            #FFFFFF;
+      --foreground:    #141C2B;
+      --muted:         #6B7785;
+      --border:        #E5E8EC;
+      --card-bg:       #F8F9FB;
+      --radius:        16px;
+    }
+
+    /* ─── TYPOGRAPHY UTILITIES ────────────────────────────────── */
+    .display {
+      font-family: 'Fraunces', Georgia, serif;
+      font-optical-sizing: auto;
+    }
+
+    /* ─── LAYOUT ──────────────────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-16px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes wordRise {
+      from { opacity: 0; transform: translateY(42px); filter: blur(10px); }
+      to   { opacity: 1; transform: translateY(0);    filter: blur(0px); }
+    }
+    @keyframes adventureIn {
+      0%   { opacity: 0; transform: scale(0.82) translateY(24px); filter: blur(8px); }
+      65%  { opacity: 1; transform: scale(1.05) translateY(-5px);  filter: blur(0px); }
+      100% { opacity: 1; transform: scale(1)    translateY(0);     filter: blur(0px); }
+    }
+    @keyframes playBounce {
+      0%   { opacity: 0; transform: translateY(36px) scale(0.88); }
+      55%  { opacity: 1; transform: translateY(-10px) scale(1.04); }
+      75%  { transform: translateY(5px)  scale(0.98); }
+      90%  { transform: translateY(-3px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0)    scale(1); }
+    }
+
+    /* Elements visible by default; JS adds .js-anim to body to enable animations */
+    .fade-up {
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .js-anim .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .js-anim .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up.d100 { transition-delay: 0.1s; }
+    .fade-up.d200 { transition-delay: 0.2s; }
+    .fade-up.d300 { transition-delay: 0.3s; }
+    .fade-up.d400 { transition-delay: 0.4s; }
+
+    /* ─── NAVIGATION ──────────────────────────────────────────── */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background 0.45s ease, padding 0.45s ease, box-shadow 0.45s ease;
+      padding: 20px 0;
+    }
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 4px 24px rgba(20,28,43,0.06);
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: baseline;
+      gap: 0;
+      flex-shrink: 0;
+    }
+    .nav-logo .logo-ngai {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      transition: color 0.35s ease;
+      line-height: 1;
+    }
+    .nav-logo .logo-on {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin: 0 5px;
+      transition: color 0.35s ease;
+      align-self: center;
+    }
+    .nav-logo .logo-life {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .site-header.scrolled .nav-logo .logo-ngai { color: var(--dark); }
+    .site-header.scrolled .nav-logo .logo-on   { color: var(--muted); }
+
+    /* Desktop nav links */
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: rgba(255,255,255,0.85);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 100%; height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--primary); }
+    .nav-links a.active::after { transform: scaleX(1); }
+    .site-header.scrolled .nav-links a { color: rgba(20,28,43,0.75); }
+    .site-header.scrolled .nav-links a:hover { color: var(--primary); }
+    .site-header.scrolled .nav-links a.active { color: var(--primary); }
+
+    /* CTA button */
+    .btn-cta {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--primary);
+      color: #fff;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 2px 12px rgba(245,146,78,0.35);
+    }
+    @media (min-width: 1024px) { .btn-cta { display: flex; } }
+    .btn-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(245,146,78,0.45);
+    }
+    .btn-cta:active { transform: translateY(0); }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+    }
+    @media (min-width: 1024px) { .nav-hamburger { display: none; } }
+    .nav-hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 2px;
+      transition: background 0.3s ease, transform 0.35s ease, opacity 0.35s ease;
+    }
+    .site-header.scrolled .nav-hamburger span { background: var(--dark); }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      top: 72px;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 24px;
+      gap: 8px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: auto; }
+    .mobile-menu a {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--dark);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease, color 0.25s ease;
+      padding: 8px 0;
+    }
+    .mobile-menu.open a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .mobile-menu.open a:nth-child(1) { transition-delay: 0.05s; }
+    .mobile-menu.open a:nth-child(2) { transition-delay: 0.1s; }
+    .mobile-menu.open a:nth-child(3) { transition-delay: 0.15s; }
+    .mobile-menu.open a:nth-child(4) { transition-delay: 0.2s; }
+    .mobile-menu.open a:nth-child(5) { transition-delay: 0.25s; }
+    .mobile-menu.open a:nth-child(6) { transition-delay: 0.3s; }
+    .mobile-menu a:hover { color: var(--primary); }
+    .mobile-menu .mobile-cta {
+      margin-top: 16px;
+      display: flex;
+    }
+    .mobile-menu .mobile-cta a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      font-style: normal;
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 32px;
+      border-radius: 100px;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease 0.35s, transform 0.35s ease 0.35s, background 0.25s ease;
+    }
+    .mobile-menu.open .mobile-cta a { opacity: 1; transform: translateY(0); }
+    .mobile-menu .mobile-cta a:hover { background: var(--primary-dark); }
+
+    /* ─── HERO SECTION ────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .hero-bg img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    /* Darken image significantly for text contrast */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(5, 8, 15, 0.75) 0%,
+          rgba(5, 8, 15, 0.50) 35%,
+          rgba(5, 8, 15, 0.55) 65%,
+          rgba(5, 8, 15, 0.85) 100%
+        );
+    }
+
+    /* Grain texture overlay */
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      opacity: 0.035;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 256px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 100px;
+      padding: 8px 20px;
+      color: rgba(255,255,255,0.9);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 32px;
+    }
+    .js-anim .hero-badge { animation: fadeUp 0.7s ease forwards; }
+    .hero-badge svg { flex-shrink: 0; }
+
+    .hero-h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-optical-sizing: auto;
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    /* Hero word spans — each animates independently */
+    .hw { display: inline-block; }
+    .js-anim .hw-1 { animation: wordRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .js-anim .hw-2 { animation: wordRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+    .js-anim .hw-3 { animation: wordRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+    .js-anim .hw-4 { animation: adventureIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both; }
+    .js-anim .hw-5 { animation: playBounce  0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.66s both; }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .hero-h1 .hero-sub {
+      color: rgba(255,255,255,0.88);
+      display: block;
+      font-weight: 600;
+    }
+
+    .hero-lead {
+      font-size: clamp(17px, 2.2vw, 22px);
+      color: rgba(255,255,255,0.78);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+    }
+    .js-anim .hero-lead { animation: fadeUp 0.7s ease 0.2s both; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .js-anim .hero-actions { animation: fadeUp 0.7s ease 0.3s both; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 30px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(245,146,78,0.4);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 6px 28px rgba(245,146,78,0.5);
+    }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    .btn-warm {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(245,146,78,0.35);
+    }
+    .btn-warm:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 6px 28px rgba(245,146,78,0.45);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: rgba(255,255,255,0.9);
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline-dark:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.7);
+    }
+
+    /* ─── SECTION LABELS ──────────────────────────────────────── */
+    .section-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* ─── ABOUT SECTION ───────────────────────────────────────── */
+    .about {
+      background: var(--warm-peach);
+      padding: 96px 0;
+    }
+    @media (min-width: 768px) { .about { padding: 128px 0; } }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+    }
+
+    .about-portrait {
+      position: relative;
+      order: 2;
+    }
+    @media (min-width: 1024px) { .about-portrait { order: 1; } }
+
+    .portrait-img-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow:
+        0 4px 24px rgba(20,28,43,0.12),
+        0 20px 60px rgba(20,28,43,0.08);
+      aspect-ratio: 4/5;
+      position: relative;
+    }
+    .portrait-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30,42,59,0.2) 0%, transparent 60%);
+    }
+
+    .portrait-float-card {
+      position: absolute;
+      bottom: -24px;
+      right: -20px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow:
+        0 8px 32px rgba(245,146,78,0.4),
+        0 2px 8px rgba(20,28,43,0.15);
+      animation: float 4s ease-in-out infinite;
+      z-index: 2;
+    }
+    .portrait-float-card .card-number {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .portrait-float-card .card-label {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .about-copy { order: 1; }
+    @media (min-width: 1024px) { .about-copy { order: 2; } }
+
+    .about-h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 800;
+      color: var(--foreground);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .about-h2 .gradient {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--terracotta) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-paras {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+    .about-paras strong { color: var(--foreground); font-weight: 600; }
+
+    /* ─── WORLD MAP SECTION ──────────────────────────────────── */
+    .world-map-section {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    .world-map-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(245,146,78,0.07) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 50% at 20% 0%, rgba(30,42,59,0.8) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .wm-inner { position: relative; z-index: 1; padding: 80px 0 48px; }
+    .wm-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .wm-label {
+      display: inline-block;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--primary);
+      border: 1px solid rgba(245,146,78,0.3);
+      border-radius: 4px; padding: 4px 10px;
+      margin-bottom: 14px;
+    }
+    .wm-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+      color: #fff; margin-bottom: 10px;
+    }
+    .wm-title em { color: var(--primary); font-style: italic; }
+    .wm-sub {
+      font-size: 14px; font-weight: 300; line-height: 1.65;
+      color: rgba(255,255,255,0.45); max-width: 340px;
+    }
+    .wm-stats {
+      display: flex; align-items: center; gap: 0;
+      flex-shrink: 0;
+    }
+    .wm-stat { text-align: center; padding: 0 28px; }
+    .wm-stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 32px; font-weight: 900; color: var(--primary);
+      letter-spacing: -0.04em; line-height: 1;
+    }
+    .wm-stat-label {
+      font-size: 10px; font-weight: 400; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+      margin-top: 4px;
+    }
+    .wm-stat-div { width: 1px; height: 36px; background: rgba(255,255,255,0.08); }
+
+    .wm-map-wrap {
+      position: relative;
+      height: 480px;
+      cursor: grab;
+      overflow: hidden;
+    }
+    .wm-map-wrap:active { cursor: grabbing; }
+    #wm-map { width: 100%; height: 100%; }
+    #wm-map svg { display: block; width: 100%; height: 100%; }
+    #wm-map .wm-sphere { fill: #0B1423; }
+    #wm-map .wm-graticule { fill: none; stroke: rgba(255,255,255,0.03); stroke-width: 0.5px; }
+    #wm-map .wm-country { stroke: rgba(255,255,255,0.07); stroke-width: 0.4px; transition: fill 0.18s ease; }
+    #wm-map .wm-country.wm-unvisited { fill: #182033; cursor: default; }
+    #wm-map .wm-country.wm-visited { fill: var(--primary); cursor: pointer; }
+    #wm-map .wm-country.wm-visited:hover { fill: #FFB47A; filter: drop-shadow(0 0 8px rgba(245,146,78,0.5)); }
+    #wm-map .wm-country.wm-home { fill: #D4A853; cursor: pointer; }
+    #wm-map .wm-country.wm-home:hover { fill: #F0CD7A; filter: drop-shadow(0 0 10px rgba(212,168,83,0.6)); }
+    #wm-map .wm-border { fill: none; stroke: rgba(255,255,255,0.09); stroke-width: 0.4px; }
+
+    /* Edge fade overlays */
+    .wm-map-wrap::before,
+    .wm-map-wrap::after {
+      content: ''; position: absolute; top: 0; bottom: 0; z-index: 2; pointer-events: none;
+      width: 80px;
+    }
+    .wm-map-wrap::before { left: 0; background: linear-gradient(to right, var(--dark), transparent); }
+    .wm-map-wrap::after  { right: 0; background: linear-gradient(to left, var(--dark), transparent); }
+
+    #wm-tooltip {
+      position: absolute;
+      background: rgba(10,18,32,0.95);
+      border: 1px solid rgba(245,146,78,0.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      display: flex; flex-direction: column; gap: 2px;
+      min-width: 140px;
+    }
+    #wm-tooltip.show { opacity: 1; transform: translateY(0); }
+    #wm-tt-flag { font-size: 18px; }
+    #wm-tt-name { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+    #wm-tt-region { font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+
+    .wm-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 28px; flex-wrap: wrap; gap: 16px;
+    }
+    .wm-legend { display: flex; align-items: center; gap: 20px; }
+    .wm-legend-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 400; letter-spacing: 0.06em;
+      text-transform: uppercase; color: rgba(255,255,255,0.4);
+    }
+    .wm-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
+    .wm-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+      padding: 11px 22px; border-radius: 24px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(245,146,78,0.3);
+    }
+    .wm-cta:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    @media (max-width: 768px) {
+      .wm-header { flex-direction: column; align-items: flex-start; }
+      .wm-stats { width: 100%; justify-content: flex-start; }
+      .wm-stat:first-child { padding-left: 0; }
+      .wm-map-wrap { height: 300px; }
+    }
+
+    /* ─── PILLARS SECTION ─────────────────────────────────────── */
+    .pillars {
+      background: var(--bg);
+      padding: 96px 0;
+    }
+    @media (min-width: 768px) { .pillars { padding: 128px 0; } }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 64px;
+    }
+
+    .section-h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      color: var(--foreground);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .section-lead {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .pillar-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      display: block;
+      cursor: pointer;
+    }
+
+    .pillar-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.7s ease;
+    }
+    .pillar-card:hover img { transform: scale(1.08); }
+    .mindset-card img { transform: scale(1.3); transform-origin: center center; object-position: center 100%; }
+    .mindset-card:hover img { transform: scale(1.38); }
+
+    .pillar-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transition: opacity 0.35s ease;
+    }
+    .pillar-card:hover .pillar-overlay { opacity: 0.95; }
+
+    .pillar-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #fff;
+    }
+
+    .pillar-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .pillar-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pillar-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .pillar-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .pillar-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.55;
+      margin-top: 8px;
+    }
+
+    .pillar-arrow {
+      position: absolute;
+      top: 20px; right: 20px;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .pillar-card:hover .pillar-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .pillar-arrow svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ─── QUOTE SECTION ───────────────────────────────────────── */
+    .quote-section {
+      background: var(--warm-peach);
+      padding: 96px 0;
+    }
+    .quote-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .quote-mark {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--primary);
+      opacity: 0.25;
+      line-height: 0.6;
+      display: block;
+      margin-bottom: 32px;
+    }
+    .quote-text {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(24px, 4vw, 46px);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--dark);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .quote-text em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .quote-attribution {
+      display: block;
+      margin-top: 32px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── NEWSLETTER SECTION ──────────────────────────────────── */
+    .newsletter {
+      background: var(--accent);
+      padding: 96px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle radial glow */
+    .newsletter::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 700px; height: 700px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(245,146,78,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .newsletter-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .newsletter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 8px 18px;
+      color: var(--accent-fg);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 32px;
+    }
+    .newsletter-badge svg { width: 16px; height: 16px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .newsletter-h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      color: var(--accent-fg);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .newsletter-h2 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .newsletter-lead {
+      font-size: 18px;
+      color: rgba(232,237,244,0.72);
+      line-height: 1.7;
+      margin-bottom: 44px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    @media (min-width: 600px) {
+      .newsletter-form { flex-direction: row; }
+    }
+
+    .newsletter-input {
+      flex: 1;
+      height: 56px;
+      padding: 0 22px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.07);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      color: var(--accent-fg);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .newsletter-input::placeholder { color: rgba(232,237,244,0.4); }
+    .newsletter-input:focus {
+      border-color: var(--primary);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .newsletter-submit {
+      height: 56px;
+      padding: 0 28px;
+      border-radius: 100px;
+      background: var(--primary);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 20px rgba(245,146,78,0.35);
+    }
+    .newsletter-submit:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(245,146,78,0.45);
+    }
+    .newsletter-submit:active { transform: translateY(0); }
+    .newsletter-submit svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .newsletter-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: rgba(232,237,244,0.4);
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────────── */
+    .site-footer {
+      background: #0E151F;
+      color: var(--accent-fg);
+      padding: 80px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding-bottom: 64px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (min-width: 1024px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+    }
+
+    .footer-brand {}
+    .footer-logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0;
+      margin-bottom: 20px;
+    }
+    .footer-logo .logo-ngai {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .footer-logo .logo-on {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin: 0 5px;
+      align-self: center;
+    }
+    .footer-logo .logo-life {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .footer-bio {
+      font-size: 15px;
+      color: rgba(232,237,244,0.6);
+      line-height: 1.75;
+      max-width: 380px;
+      margin-bottom: 20px;
+    }
+
+    .footer-location {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: rgba(232,237,244,0.4);
+    }
+    .footer-location svg { width: 15px; height: 15px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .footer-col-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-links a {
+      font-size: 15px;
+      color: rgba(232,237,244,0.55);
+      transition: color 0.25s ease;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (min-width: 640px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+    .social-link {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .social-link:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+    .social-link svg { width: 18px; height: 18px; stroke: rgba(232,237,244,0.7); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.25s ease; }
+    .social-link:hover svg { stroke: #fff; }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(232,237,244,0.3);
+    }
+
+    /* ─── COACHING SECTION ───────────────────────────────────── */
+    .coaching {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Radial glow behind hero text */
+    .coaching::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 600px;
+      background: radial-gradient(ellipse at center, rgba(245,146,78,0.10) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* ── Coaching Hero ── */
+    .coaching-hero {
+      padding: 100px 0 80px;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .coaching-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,146,78,0.12);
+      border: 1px solid rgba(245,146,78,0.25);
+      border-radius: 100px;
+      padding: 8px 20px;
+      color: var(--primary-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .coaching-badge-dot {
+      width: 7px; height: 7px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .coaching-h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin-bottom: 24px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .coaching-h2 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .coaching-hero-lead {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(232,237,244,0.65);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto 48px;
+    }
+
+    .coaching-hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-coaching-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 56px;
+      padding: 0 32px;
+      border-radius: 100px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 24px rgba(245,146,78,0.4);
+    }
+    .btn-coaching-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(245,146,78,0.5);
+    }
+    .btn-coaching-primary:active { transform: translateY(0); }
+
+    .btn-coaching-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 56px;
+      padding: 0 28px;
+      border-radius: 100px;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      color: rgba(232,237,244,0.8);
+      font-size: 15px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+    .btn-coaching-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    /* ── "Is this you?" — Pain points ── */
+    .coaching-pain {
+      background: var(--warm-peach);
+      padding: 96px 0;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (min-width: 768px) {
+      .pain-grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    }
+
+    .pain-copy .coaching-h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .pain-copy .coaching-h3 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .pain-copy p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 16px;
+    }
+
+    .pain-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pain-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      border: 1px solid rgba(245,146,78,0.12);
+      box-shadow: 0 2px 8px rgba(20,28,43,0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .pain-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 20px rgba(20,28,43,0.1);
+    }
+
+    .pain-check {
+      width: 22px; height: 22px;
+      flex-shrink: 0;
+      background: rgba(245,146,78,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .pain-check svg {
+      width: 12px; height: 12px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pain-text {
+      font-size: 15px;
+      color: var(--foreground);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+    .pain-text strong { color: var(--dark); font-weight: 600; }
+
+    /* ── Services ── */
+    .coaching-services {
+      background: #fff;
+      padding: 96px 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 56px;
+    }
+    @media (min-width: 768px) {
+      .services-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .service-card {
+      border-radius: 16px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .service-card.sc-discovery {
+      background: var(--warm-peach);
+      border: 1.5px solid var(--warm-peach-2);
+    }
+    .service-card.sc-discovery:hover {
+      box-shadow: 0 20px 60px rgba(245,146,78,0.15);
+    }
+
+    .service-card.sc-featured {
+      background: var(--dark);
+      border: 1.5px solid rgba(245,146,78,0.3);
+    }
+    .service-card.sc-featured:hover {
+      box-shadow: 0 20px 60px rgba(20,28,43,0.35), 0 0 0 1px rgba(245,146,78,0.2);
+    }
+
+    .service-card.sc-program {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+    }
+    .service-card.sc-program:hover {
+      box-shadow: 0 20px 60px rgba(20,28,43,0.12);
+    }
+
+    .service-featured-tag {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+    }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .sc-discovery .service-icon { background: rgba(245,146,78,0.15); }
+    .sc-featured .service-icon { background: rgba(245,146,78,0.15); }
+    .sc-program .service-icon { background: rgba(20,28,43,0.07); }
+    .service-icon svg { width: 24px; height: 24px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .service-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .sc-discovery .service-title { color: var(--dark); }
+    .sc-featured .service-title { color: #fff; }
+    .sc-program .service-title { color: var(--dark); }
+
+    .service-price {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .sc-discovery .service-price { color: var(--primary-dark); }
+    .sc-featured .service-price { color: var(--primary-light); }
+    .sc-program .service-price { color: var(--muted); }
+
+    .service-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      flex: 1;
+      margin-bottom: 28px;
+    }
+    .sc-discovery .service-desc { color: var(--muted); }
+    .sc-featured .service-desc { color: rgba(232,237,244,0.7); }
+    .sc-program .service-desc { color: var(--muted); }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 32px;
+    }
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .sc-discovery .service-list li { color: var(--foreground); }
+    .sc-featured .service-list li { color: rgba(232,237,244,0.85); }
+    .sc-program .service-list li { color: var(--foreground); }
+    .service-list li::before {
+      content: '';
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F5924E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .service-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .sc-discovery .service-btn {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(245,146,78,0.3);
+    }
+    .sc-discovery .service-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(245,146,78,0.4);
+    }
+    .sc-featured .service-btn {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(245,146,78,0.45);
+    }
+    .sc-featured .service-btn:hover {
+      background: var(--primary-light);
+      color: var(--dark);
+      transform: translateY(-1px);
+    }
+    .sc-program .service-btn {
+      background: var(--dark);
+      color: #fff;
+    }
+    .sc-program .service-btn:hover {
+      background: var(--dark-2);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(20,28,43,0.2);
+    }
+    .service-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── How It Works ── */
+    .coaching-how {
+      background: var(--dark-2);
+      padding: 96px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .coaching-how::before {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(ellipse at center, rgba(245,146,78,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 64px;
+      position: relative;
+      z-index: 1;
+    }
+    @media (min-width: 768px) {
+      .how-steps { grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+    }
+
+    .how-step {
+      position: relative;
+      padding: 36px 28px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .how-step:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(245,146,78,0.2);
+    }
+
+    .how-step-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 60px;
+      font-weight: 900;
+      color: rgba(245,146,78,0.12);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+    }
+
+    .how-step-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .how-step-title span { color: var(--primary); }
+
+    .how-step-desc {
+      font-size: 15px;
+      color: rgba(232,237,244,0.6);
+      line-height: 1.8;
+    }
+
+    /* ── Testimonials ── */
+    .coaching-testimonials {
+      background: var(--warm-peach);
+      padding: 96px 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 56px;
+    }
+    @media (min-width: 768px) {
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .testimonial-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 32px;
+      border: 1px solid rgba(245,146,78,0.1);
+      box-shadow: 0 4px 24px rgba(20,28,43,0.06);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(20,28,43,0.12);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 20px;
+    }
+    .testimonial-stars svg {
+      width: 16px; height: 16px;
+      fill: var(--primary);
+      stroke: none;
+    }
+
+    .testimonial-quote-mark {
+      position: absolute;
+      top: 28px; right: 28px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 64px;
+      font-weight: 900;
+      color: rgba(245,146,78,0.1);
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    .testimonial-text em { font-style: normal; color: var(--primary); }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--warm-peach-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      flex-shrink: 0;
+    }
+    .testimonial-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── Shuffle Cards ── */
+    .shuffle-outer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 56px;
+      padding-bottom: 8px;
+    }
+
+    .shuffle-stage {
+      position: relative;
+      width: 310px;
+      height: 460px;
+      flex-shrink: 0;
+      margin-right: 72px; /* room for back-card peek */
+    }
+    @media (min-width: 640px) {
+      .shuffle-stage { width: 350px; height: 490px; margin-right: 88px; }
+    }
+
+    .s-card {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 310px;
+      height: 430px;
+      border-radius: 20px;
+      background: #FFFCF8;
+      border: 1.5px solid rgba(245,146,78,0.16);
+      box-shadow:
+        0 2px 4px rgba(20,28,43,0.04),
+        0 8px 32px rgba(20,28,43,0.08),
+        0 0 0 0.5px rgba(245,146,78,0.06);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      user-select: none;
+      touch-action: none;
+      will-change: transform;
+      transition: transform 0.38s cubic-bezier(0.34, 1.38, 0.64, 1);
+    }
+    @media (min-width: 640px) {
+      .s-card { width: 350px; height: 450px; padding: 36px 32px; gap: 20px; }
+    }
+
+    .s-card[data-pos="front"] {
+      z-index: 3;
+      transform: rotate(-6deg);
+      cursor: grab;
+    }
+    .s-card[data-pos="front"]:active { cursor: grabbing; }
+    .s-card[data-pos="middle"] {
+      z-index: 2;
+      transform: rotate(0deg) translateX(44px);
+    }
+    .s-card[data-pos="back"] {
+      z-index: 1;
+      transform: rotate(6deg) translateX(88px);
+    }
+
+    .s-card-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid rgba(245,146,78,0.28);
+      background: var(--warm-peach-2);
+      flex-shrink: 0;
+    }
+    .s-card-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .s-card-stars {
+      display: flex;
+      gap: 4px;
+    }
+    .s-card-stars svg {
+      width: 15px; height: 15px;
+      fill: var(--primary);
+    }
+
+    .s-card-quote {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+    @media (min-width: 640px) { .s-card-quote { font-size: 17px; } }
+
+    .s-card-author { text-align: center; }
+    .s-card-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+    .s-card-role {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .shuffle-hint {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── FAQ ── */
+    .coaching-faq {
+      background: #fff;
+      padding: 96px 0;
+    }
+
+    .faq-list {
+      max-width: 740px;
+      margin: 56px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.25s ease;
+    }
+    .faq-question:hover { color: var(--primary); }
+    .faq-question.open { color: var(--primary); }
+
+    .faq-chevron {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+    .faq-chevron svg {
+      width: 11px; height: 11px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.25s ease;
+    }
+    .faq-question.open .faq-chevron {
+      transform: rotate(180deg);
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .faq-question.open .faq-chevron svg { stroke: #fff; }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .faq-answer.open { max-height: 400px; }
+
+    .faq-answer-inner {
+      padding: 0 0 24px;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ── Coaching CTA ── */
+    .coaching-cta {
+      background: var(--dark);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .coaching-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(245,146,78,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 50%, rgba(245,146,78,0.06) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .coaching-cta-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .coaching-cta-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .coaching-cta-h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(32px, 5vw, 60px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 20px;
+    }
+    .coaching-cta-h2 em { font-style: italic; color: var(--primary); }
+
+    .coaching-cta-lead {
+      font-size: 18px;
+      color: rgba(232,237,244,0.6);
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .coaching-cta-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: rgba(232,237,244,0.35);
+    }
+
+    /* Coaching dark section overrides for section-label & section-h2 */
+    .coaching .section-label,
+    .coaching-how .section-label,
+    .coaching-cta .section-label {
+      color: var(--primary);
+    }
+    .coaching-how .section-h2 { color: #fff; }
+    .coaching-how .section-lead { color: rgba(232,237,244,0.6); }
+
+    /* ─── HOVER LIFT UTILITY ──────────────────────────────────── */
+    .hover-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(20,28,43,0.14);
+    }
+
+    /* ─── RESPONSIVE TWEAKS ───────────────────────────────────── */
+    @media (max-width: 639px) {
+      .about { padding: 72px 0; }
+      .pillars { padding: 72px 0; }
+      .quote-section { padding: 72px 0; }
+      .newsletter { padding: 72px 0; }
+      .pillar-title { font-size: 22px; }
+      .portrait-float-card { right: -8px; bottom: -16px; padding: 14px 18px; }
+      .portrait-float-card .card-number { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <div class="nav-inner">
+
+        <!-- Logo -->
+        <a href="#" class="nav-logo">
+          <span class="logo-ngai">Ngai</span>
+          <span class="logo-on">on</span>
+          <span class="logo-life">Life</span>
+        </a>
+
+        <!-- Desktop links -->
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#pillars">Travel</a></li>
+          <li><a href="#pillars">Wellness</a></li>
+          <li><a href="#coaching">Coaching</a></li>
+          <li><a href="#newsletter">Blog</a></li>
+          <li><a href="#newsletter">Contact</a></li>
+        </ul>
+
+        <!-- Desktop CTA -->
+        <a href="#newsletter" class="btn-cta">Work With Me</a>
+
+        <!-- Mobile hamburger -->
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <nav class="mobile-menu" id="mobile-menu">
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#pillars">Travel</a>
+    <a href="#pillars">Wellness</a>
+    <a href="#coaching">Coaching</a>
+    <a href="#newsletter">Blog</a>
+    <a href="#newsletter">Contact</a>
+    <div class="mobile-cta">
+      <a href="#newsletter">Work With Me</a>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <section class="hero">
+    <!-- Sunset hero background image -->
+    <div class="hero-bg">
+      <img src="Landing Page Assets/sunset.landingpage.png" alt="Sunset silhouette — Henry Ngai standing in the ocean at golden hour">
+    </div>
+
+    <!-- Grain texture -->
+    <div class="hero-grain"></div>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+
+      <div class="hero-badge">
+        <!-- Play icon -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(245,146,78,0.9)" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Press Start, Not Pause
+      </div>
+
+      <h1 class="hero-h1">
+        <span class="hw hw-1">Life</span>
+        <span class="hw hw-2">is the</span>
+        <span class="hw hw-3">ultimate</span>
+        <em class="hw hw-4"> adventure.</em>
+        <span class="hero-sub hw hw-5">Let's play.</span>
+      </h1>
+
+      <p class="hero-lead">
+        Travel. Wellness. Mindset. Real stories about starting over and choosing yourself.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#about" class="btn btn-primary">
+          <!-- Play icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Watch My Journey
+        </a>
+        <a href="#pillars" class="btn btn-outline-light">
+          Start Here
+          <!-- Arrow right -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Portrait -->
+        <div class="about-portrait fade-up">
+          <div class="portrait-img-wrap">
+            <img src="Landing Page Assets/henry_40_landing.jpg" alt="Henry Ngai portrait">
+          </div>
+          <div class="portrait-float-card">
+            <div class="card-number">40</div>
+            <div class="card-label">& thriving</div>
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <div class="about-copy">
+          <span class="section-label fade-up">About the Creator</span>
+
+          <h2 class="about-h2 fade-up d100">
+            Hi, I'm <span class="gradient">Henry Ngai</span>
+          </h2>
+
+          <div class="about-paras fade-up d200">
+            <p>At 40, I chose to start over. I walked away from a dream job, healed from lifelong eczema, learned to manage ADHD, and survived the 2011 Japan earthquake that changed my perspective forever.</p>
+            <p>Now based in Thailand, I'm rebuilding my life with intention — using travel as therapy, wellness as a foundation, and every experience as a chance to level up.</p>
+            <p><strong>This is where I share everything I've learned about resilience, reinvention, and choosing yourself.</strong></p>
+          </div>
+
+          <div class="fade-up d300">
+            <a href="#pillars" class="btn btn-warm">
+              Read My Full Story
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       WORLD MAP
+  ═══════════════════════════════════════════ -->
+  <section class="world-map-section" id="world-map">
+    <div class="wm-inner">
+
+      <!-- Header -->
+      <div class="wm-header container">
+        <div class="wm-header-left">
+          <span class="wm-label">Travel</span>
+          <h2 class="wm-title display">Around the <em>World</em></h2>
+          <p class="wm-sub">Hover any country to explore. Click to dive into stories, photos & guides.</p>
+        </div>
+        <div class="wm-stats">
+          <div class="wm-stat">
+            <div class="wm-stat-num">66</div>
+            <div class="wm-stat-label">Countries</div>
+          </div>
+          <div class="wm-stat-div"></div>
+          <div class="wm-stat">
+            <div class="wm-stat-num">6</div>
+            <div class="wm-stat-label">Continents</div>
+          </div>
+          <div class="wm-stat-div"></div>
+          <div class="wm-stat">
+            <div class="wm-stat-num">~33%</div>
+            <div class="wm-stat-label">of the World</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map canvas -->
+      <div class="wm-map-wrap">
+        <div id="wm-map"></div>
+        <!-- Tooltip -->
+        <div id="wm-tooltip">
+          <span id="wm-tt-flag"></span>
+          <span id="wm-tt-name"></span>
+          <span id="wm-tt-region"></span>
+        </div>
+      </div>
+
+      <!-- Legend + CTA row -->
+      <div class="wm-footer container">
+        <div class="wm-legend">
+          <div class="wm-legend-item"><span class="wm-dot" style="background:#D4A853;"></span>Home</div>
+          <div class="wm-legend-item"><span class="wm-dot" style="background:#F5924E;"></span>Visited</div>
+          <div class="wm-legend-item"><span class="wm-dot" style="background:#1A2438;border:1px solid rgba(255,255,255,0.1);"></span>Not yet</div>
+        </div>
+        <a href="map.html" class="wm-cta">
+          Explore Full Map
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTENT PILLARS
+  ═══════════════════════════════════════════ -->
+  <section class="pillars" id="pillars">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-label fade-up">Content Pillars</span>
+        <h2 class="section-h2 fade-up d100">What I Create</h2>
+        <p class="section-lead fade-up d200">
+          Four interconnected themes that guide everything I share — blending adventure with introspection, experiences with growth.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+
+        <!-- Travel -->
+        <a href="#newsletter" class="pillar-card fade-up">
+          <img src="Landing Page Assets/travel_landing.jpg" alt="Travel">
+          <div class="pillar-overlay" style="background: linear-gradient(to top, rgba(245,146,78,0.85) 0%, rgba(20,28,43,0.3) 60%, transparent 100%);"></div>
+          <div class="pillar-content">
+            <div class="pillar-icon-row">
+              <div class="pillar-icon">
+                <!-- Compass icon -->
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              </div>
+              <h3 class="pillar-title">Travel</h3>
+            </div>
+            <p class="pillar-desc">Japan, Thailand, hidden gems, cultural insight, gamified travel adventures</p>
+          </div>
+          <div class="pillar-arrow">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+        <!-- Wellness -->
+        <a href="#newsletter" class="pillar-card fade-up d100">
+          <img src="Landing Page Assets/wellness_landing.jpg" alt="Wellness">
+          <div class="pillar-overlay" style="background: linear-gradient(to top, rgba(122,158,126,0.88) 0%, rgba(13,38,22,0.4) 60%, transparent 100%);"></div>
+          <div class="pillar-content">
+            <div class="pillar-icon-row">
+              <div class="pillar-icon">
+                <!-- Heart icon -->
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <h3 class="pillar-title">Wellness</h3>
+            </div>
+            <p class="pillar-desc">Sunlight, movement, healing, mental clarity and finding balance</p>
+          </div>
+          <div class="pillar-arrow">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+        <!-- Mindset -->
+        <a href="#newsletter" class="pillar-card mindset-card fade-up d200">
+          <img src="Landing Page Assets/mindset_landing.jpg" alt="Mindset">
+          <div class="pillar-overlay" style="background: linear-gradient(to top, rgba(184,92,56,0.88) 0%, rgba(46,26,14,0.4) 60%, transparent 100%);"></div>
+          <div class="pillar-content">
+            <div class="pillar-icon-row">
+              <div class="pillar-icon">
+                <!-- Brain/CPU icon -->
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+              </div>
+              <h3 class="pillar-title">Mindset</h3>
+            </div>
+            <p class="pillar-desc">Starting over at 40, resilience, growth, courage and transformation</p>
+          </div>
+          <div class="pillar-arrow">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+        <!-- Life Experiences -->
+        <a href="#newsletter" class="pillar-card fade-up d300">
+          <img src="Landing Page Assets/life_experiences_landing.jpg" alt="Life Experiences">
+          <div class="pillar-overlay" style="background: linear-gradient(to top, rgba(30,42,59,0.92) 0%, rgba(245,146,78,0.3) 60%, transparent 100%);"></div>
+          <div class="pillar-content">
+            <div class="pillar-icon-row">
+              <div class="pillar-icon">
+                <!-- Sparkles/star icon -->
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <h3 class="pillar-title">Life Experiences</h3>
+            </div>
+            <p class="pillar-desc">Squid Game cameo, global adventures, rebuilding identity with intention</p>
+          </div>
+          <div class="pillar-arrow">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       COACHING
+  ═══════════════════════════════════════════ -->
+  <section class="coaching" id="coaching">
+
+    <!-- Hero -->
+    <div class="coaching-hero">
+      <div class="container">
+        <div class="coaching-badge fade-up">
+          <span class="coaching-badge-dot"></span>
+          ADHD Coaching
+        </div>
+        <h2 class="coaching-h2 fade-up d100">
+          Your brain isn't broken.<br>It's just <em>wired differently.</em>
+        </h2>
+        <p class="coaching-hero-lead fade-up d200">
+          I'm Henry — I was diagnosed with ADHD in my 40s. I know firsthand what it's like to feel scattered, overwhelmed, and misunderstood. Now I help adults with ADHD build systems that actually work for their unique brain.
+        </p>
+        <div class="coaching-hero-actions fade-up d300">
+          <a href="#coaching-book" class="btn-coaching-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book a Free Discovery Call
+          </a>
+          <a href="#coaching-services" class="btn-coaching-ghost">
+            See How It Works
+            <svg viewBox="0 0 24 24" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pain points -->
+    <div class="coaching-pain">
+      <div class="container">
+        <div class="pain-grid">
+          <div class="pain-copy fade-up">
+            <span class="section-label">Sound familiar?</span>
+            <h3 class="coaching-h3">Life feels harder than it should <em>for everyone else.</em></h3>
+            <p>ADHD isn't laziness. It isn't a lack of intelligence. It's an executive function challenge — and with the right strategies, everything changes.</p>
+          </div>
+          <ul class="pain-list fade-up d100">
+            <li class="pain-item">
+              <span class="pain-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="pain-text"><strong>You start strong, crash hard.</strong> Hyperfocus one day, paralysis the next.</span>
+            </li>
+            <li class="pain-item">
+              <span class="pain-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="pain-text"><strong>Time blindness is real.</strong> Deadlines sneak up, hours disappear.</span>
+            </li>
+            <li class="pain-item">
+              <span class="pain-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="pain-text"><strong>You have big ideas but can't execute.</strong> The gap between vision and action feels impossible.</span>
+            </li>
+            <li class="pain-item">
+              <span class="pain-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="pain-text"><strong>You've tried every planner, app, and system.</strong> Nothing seems to stick longer than a week.</span>
+            </li>
+            <li class="pain-item">
+              <span class="pain-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="pain-text"><strong>The shame spiral is exhausting.</strong> You know what to do — you just can't make yourself do it.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Services (split from main section for id anchor) -->
+  <section class="coaching-services" id="coaching-services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label fade-up">Work With Me</span>
+        <h2 class="section-h2 fade-up d100">Choose Your Path Forward</h2>
+        <p class="section-lead fade-up d200">Whether you're newly diagnosed or just finally ready to stop fighting your brain, there's a starting point for you.</p>
+      </div>
+      <div class="services-grid">
+
+        <!-- Discovery Call -->
+        <div class="service-card sc-discovery fade-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81A16 16 0 0 0 14 15l1.81-1.81a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+          </div>
+          <div class="service-title">Discovery Call</div>
+          <div class="service-price">Free · 30 minutes</div>
+          <p class="service-desc">No pressure, no pitch. Just a conversation to see if coaching is right for you and if we're a good fit. Come as you are.</p>
+          <ul class="service-list">
+            <li>Understand your biggest ADHD challenges</li>
+            <li>Get 1–2 quick wins to take away today</li>
+            <li>Learn what coaching actually looks like</li>
+          </ul>
+          <a href="#coaching-book" class="service-btn">
+            Book for Free
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <!-- 1:1 Coaching -->
+        <div class="service-card sc-featured fade-up d100">
+          <div class="service-featured-tag">Most Popular</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="service-title">1:1 ADHD Coaching</div>
+          <div class="service-price">From $250 / month</div>
+          <p class="service-desc">Weekly 1-on-1 sessions tailored entirely to your brain, your life, and your goals. Plus ongoing support between calls.</p>
+          <ul class="service-list">
+            <li>Weekly 50-min video sessions</li>
+            <li>Text support between sessions</li>
+            <li>Custom systems built for your brain</li>
+            <li>Executive function skill-building</li>
+            <li>Accountability without judgment</li>
+          </ul>
+          <a href="#coaching-book" class="service-btn">
+            Get Started
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <!-- The Focus Framework -->
+        <div class="service-card sc-program fade-up d200">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="service-title">The Focus Framework</div>
+          <div class="service-price">4-Week Intensive · $397</div>
+          <p class="service-desc">A structured 4-week program designed to give you a complete ADHD management system — built around your actual life.</p>
+          <ul class="service-list">
+            <li>4 deep-dive coaching sessions</li>
+            <li>Personalised ADHD playbook</li>
+            <li>Time & task management system</li>
+            <li>Emotional regulation strategies</li>
+          </ul>
+          <a href="#coaching-book" class="service-btn">
+            Learn More
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="coaching-how">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label fade-up">The Process</span>
+        <h2 class="section-h2 fade-up d100">Simple. Focused. <em style="color:var(--primary);">Yours.</em></h2>
+        <p class="section-lead fade-up d200">No cookie-cutter advice. No one-size-fits-all systems. Just a clear, repeatable process designed around how your brain actually works.</p>
+      </div>
+      <div class="how-steps">
+        <div class="how-step fade-up">
+          <div class="how-step-num">01</div>
+          <div class="how-step-title"><span>Understand</span> Your Brain</div>
+          <p class="how-step-desc">We start by mapping your unique ADHD profile — your strengths, your patterns, your triggers, and your goals. No assumptions, no templates.</p>
+        </div>
+        <div class="how-step fade-up d100">
+          <div class="how-step-num">02</div>
+          <div class="how-step-title"><span>Build</span> Your System</div>
+          <p class="how-step-desc">Together we design practical strategies for time management, task initiation, focus, and emotional regulation — tested and refined until they actually stick.</p>
+        </div>
+        <div class="how-step fade-up d200">
+          <div class="how-step-num">03</div>
+          <div class="how-step-title"><span>Sustain</span> Your Momentum</div>
+          <p class="how-step-desc">Ongoing accountability, check-ins, and real-time support keep you from falling back into old patterns. Progress, not perfection — always.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="coaching-testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label fade-up">Client Wins</span>
+        <h2 class="section-h2 fade-up d100">Real People. Real Results.</h2>
+      </div>
+      <div class="shuffle-outer fade-up d100">
+        <div class="shuffle-stage" id="shuffleStage">
+
+          <!-- Card 0 -->
+          <div class="s-card" data-pos="front">
+            <div class="s-card-avatar">
+              <img src="https://i.pravatar.cc/128?img=47" alt="Sarah K." loading="lazy">
+            </div>
+            <div class="s-card-stars">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="s-card-quote">"Working with Henry genuinely changed my life. I finally have a system that works with my brain, not against it. Promoted within two months."</p>
+            <div class="s-card-author">
+              <div class="s-card-name">Sarah K.</div>
+              <div class="s-card-role">Marketing Director, diagnosed at 34</div>
+            </div>
+          </div>
+
+          <!-- Card 1 -->
+          <div class="s-card" data-pos="middle">
+            <div class="s-card-avatar">
+              <img src="https://i.pravatar.cc/128?img=12" alt="Marcus T." loading="lazy">
+            </div>
+            <div class="s-card-stars">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="s-card-quote">"I'd tried therapy, medication, every app imaginable. Henry was the first person who truly understood how my brain works. Three months in and I feel like a different person."</p>
+            <div class="s-card-author">
+              <div class="s-card-name">Marcus T.</div>
+              <div class="s-card-role">Entrepreneur, ADHD + anxiety</div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="s-card" data-pos="back">
+            <div class="s-card-avatar">
+              <img src="https://i.pravatar.cc/128?img=28" alt="Priya N." loading="lazy">
+            </div>
+            <div class="s-card-stars">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="s-card-quote">"Henry gave me permission to stop fighting my brain and start working with it. Six months in and I'm more productive and more at peace than I've ever been."</p>
+            <div class="s-card-author">
+              <div class="s-card-name">Priya N.</div>
+              <div class="s-card-role">UX Designer, late ADHD diagnosis</div>
+            </div>
+          </div>
+
+        </div>
+        <p class="shuffle-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Drag the card to see more
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="coaching-faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label fade-up">Questions</span>
+        <h2 class="section-h2 fade-up d100">Common Questions</h2>
+      </div>
+      <div class="faq-list fade-up d100">
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            How is ADHD coaching different from therapy?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Therapy focuses on processing emotions, trauma, and mental health. Coaching is action-oriented and future-focused — we work on practical strategies for managing ADHD day-to-day: time management, task initiation, organisation, and momentum. Many of my clients see both a therapist and a coach, and find they complement each other well.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            Do I need a formal ADHD diagnosis to work with you?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">No formal diagnosis is required. Many people I work with are in the process of being assessed or strongly suspect they have ADHD but haven't yet received a diagnosis. If you're struggling with executive function, focus, or the symptoms we discuss, coaching can be valuable regardless of where you are in the diagnostic process.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            How long before I start seeing results?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Most clients notice meaningful changes within the first 2–3 sessions. We aim for quick wins early — small, implementable strategies that build confidence and momentum. Deeper systemic change typically develops over 2–3 months of consistent coaching. That said, everyone's brain is different and timelines vary.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            What does a typical coaching session look like?
+            <span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Sessions are 50 minutes over video call. We check in on the previous week, celebrate wins (they matter!), troubleshoot what didn't work, and identify your focus for the coming week. It's collaborative, conversational, and judgment-free. You'll always leave with clear, specific actions — not vague advice.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="coaching-cta" id="coaching-book">
+    <div class="container">
+      <div class="coaching-cta-inner fade-up">
+        <span class="coaching-cta-kicker">Ready to Start?</span>
+        <h2 class="coaching-cta-h2">Your brain is capable of <em>so much more.</em></h2>
+        <p class="coaching-cta-lead">The first step is just a conversation. Book a free 30-minute discovery call and let's find out what's possible together.</p>
+        <a href="mailto:henry.ngai75@gmail.com?subject=ADHD Coaching Discovery Call" class="btn-coaching-primary">
+          <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book My Free Discovery Call
+        </a>
+        <p class="coaching-cta-note">Free 30-min call · No commitment · Spots are limited</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       QUOTE
+  ═══════════════════════════════════════════ -->
+  <section class="quote-section">
+    <div class="container">
+      <div class="quote-inner fade-up">
+        <span class="quote-mark">&ldquo;</span>
+        <blockquote class="quote-text">
+          The best time to start was yesterday. The second best time is <em>now.</em>
+        </blockquote>
+        <cite class="quote-attribution">— The Philosophy of Ngai on Life</cite>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       NEWSLETTER
+  ═══════════════════════════════════════════ -->
+  <section class="newsletter" id="newsletter">
+    <div class="container">
+      <div class="newsletter-inner">
+
+        <div class="newsletter-badge fade-up">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Join the Adventure
+        </div>
+
+        <h2 class="newsletter-h2 fade-up d100">
+          Level Up Your Life —<br>
+          <em>One Story at a Time</em>
+        </h2>
+
+        <p class="newsletter-lead fade-up d200">
+          Exclusive insights on travel, wellness, and rebuilding your life. No spam, just real stories and actionable wisdom delivered weekly.
+        </p>
+
+        <form class="newsletter-form fade-up d300" onsubmit="return false;">
+          <input
+            type="email"
+            class="newsletter-input"
+            placeholder="Enter your email"
+            aria-label="Email address"
+          >
+          <button type="submit" class="newsletter-submit">
+            Subscribe
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <p class="newsletter-note fade-up d400">Join 5,000+ adventurers. Unsubscribe anytime.</p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <!-- Brand col -->
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <span class="logo-ngai">Ngai</span>
+            <span class="logo-on">on</span>
+            <span class="logo-life">Life</span>
+          </a>
+          <p class="footer-bio">
+            Travel. Wellness. Mindset. Real stories about starting over and choosing yourself. Life is the ultimate adventure — let's play.
+          </p>
+          <div class="footer-location">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Currently exploring Thailand & Japan
+          </div>
+        </div>
+
+        <!-- Explore col -->
+        <div>
+          <h4 class="footer-col-title">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Henry</a></li>
+            <li><a href="#pillars">Travel Guides</a></li>
+            <li><a href="#pillars">Wellness & Mindset</a></li>
+            <li><a href="#newsletter">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect col -->
+        <div>
+          <h4 class="footer-col-title">Connect</h4>
+          <ul class="footer-links">
+            <li><a href="#newsletter">Work With Me</a></li>
+            <li><a href="#newsletter">Media Kit</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="social-links">
+          <!-- Instagram -->
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.41 19.1C5.12 19.56 12 19.56 12 19.56s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.48z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+          <!-- Twitter/X -->
+          <a href="#" class="social-link" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </a>
+          <!-- Email -->
+          <a href="mailto:hello@ngaionlife.com" class="social-link" aria-label="Email">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+
+        <p class="footer-copy">
+          &copy; <span id="footer-year"></span> Ngai on Life. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    // ── Enable animations after load ────────────
+    document.body.classList.add('js-anim');
+
+    // ── Offset body for section screenshots ─────
+    const scrollY = new URLSearchParams(location.search).get('y');
+    if (scrollY) {
+      const y = parseInt(scrollY, 10);
+      const style = document.createElement('style');
+      // Shift body up to show section; keep fixed header in viewport; force all animated els visible
+      style.textContent = `
+        body { margin-top: -${y}px !important; }
+        .site-header { top: ${y}px !important; }
+        .js-anim .fade-up,
+        .js-anim .hero-badge,
+        .js-anim .hero-h1,
+        .js-anim .hw,
+        .js-anim .hero-lead,
+        .js-anim .hero-actions {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+          animation: none !important;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // ── Year ────────────────────────────────────
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Nav scroll behaviour ────────────────────
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // ── Mobile menu ─────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+    // Close on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ── Scroll-triggered animations ─────────────
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── FAQ accordion ──────────────────────────────────────────
+    function toggleFAQ(btn) {
+      const answer = btn.nextElementSibling;
+      const isOpen = btn.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-question.open').forEach(q => {
+        q.classList.remove('open');
+        q.nextElementSibling.classList.remove('open');
+      });
+      // Open clicked (if it wasn't already open)
+      if (!isOpen) {
+        btn.classList.add('open');
+        answer.classList.add('open');
+      }
+    }
+
+    // ── Shuffle Testimonial Cards ────────────────
+    (function () {
+      const stage = document.getElementById('shuffleStage');
+      if (!stage) return;
+
+      const cards = Array.from(stage.querySelectorAll('.s-card'));
+      let positions = ['front', 'middle', 'back'];
+      let dragging = false;
+      let dragCard = null;
+      let dragStart = 0;
+
+      function applyPositions() {
+        cards.forEach((card, i) => { card.dataset.pos = positions[i]; });
+      }
+
+      function doShuffle() {
+        const last = positions.pop();
+        positions.unshift(last);
+        applyPositions();
+      }
+
+      stage.addEventListener('pointerdown', function (e) {
+        const card = e.target.closest('.s-card');
+        if (!card || card.dataset.pos !== 'front') return;
+        dragCard = card;
+        dragStart = e.clientX;
+        dragging = true;
+        card.setPointerCapture(e.pointerId);
+      });
+
+      document.addEventListener('pointermove', function (e) {
+        if (!dragging || !dragCard) return;
+        const dx = e.clientX - dragStart;
+        dragCard.style.transition = 'none';
+        dragCard.style.transform = 'rotate(calc(-6deg + ' + (dx * 0.025) + 'deg)) translateX(' + dx + 'px)';
+      });
+
+      document.addEventListener('pointerup', function (e) {
+        if (!dragging || !dragCard) return;
+        dragging = false;
+        const dx = dragStart - e.clientX;
+        const card = dragCard;
+        dragCard = null;
+        dragStart = 0;
+
+        if (dx > 100) {
+          card.style.transition = 'transform 0.32s cubic-bezier(0.55, 0, 1, 0.45)';
+          card.style.transform = 'rotate(-18deg) translateX(-120%)';
+          setTimeout(function () {
+            card.style.transition = 'none';
+            card.style.transform = '';
+            doShuffle();
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () { card.style.transition = ''; });
+            });
+          }, 320);
+        } else {
+          card.style.transition = '';
+          card.style.transform = '';
+        }
+      });
+
+      document.addEventListener('pointercancel', function () {
+        if (dragCard) {
+          dragCard.style.transition = '';
+          dragCard.style.transform = '';
+        }
+        dragging = false;
+        dragCard = null;
+        dragStart = 0;
+      });
+    })();
+  </script>
+
+  <!-- World Map scripts (local) -->
+  <script src="d3.v7.min.js"></script>
+  <script src="topojson-client.min.js"></script>
+  <script>
+  (function() {
+    const VISITED = [
+      { id: 72,  name: "Botswana",             region: "Africa",          alpha2: "bw" },
+      { id: 818, name: "Egypt",                region: "Africa",          alpha2: "eg" },
+      { id: 231, name: "Ethiopia",             region: "Africa",          alpha2: "et" },
+      { id: 504, name: "Morocco",              region: "Africa",          alpha2: "ma" },
+      { id: 710, name: "South Africa",         region: "Africa",          alpha2: "za" },
+      { id: 894, name: "Zambia",               region: "Africa",          alpha2: "zm" },
+      { id: 716, name: "Zimbabwe",             region: "Africa",          alpha2: "zw" },
+      { id: 36,  name: "Australia",            region: "Oceania",         alpha2: "au" },
+      { id: 554, name: "New Zealand",          region: "Oceania",         alpha2: "nz" },
+      { id: 20,  name: "Andorra",              region: "Europe",          alpha2: "ad" },
+      { id: 40,  name: "Austria",              region: "Europe",          alpha2: "at" },
+      { id: 56,  name: "Belgium",              region: "Europe",          alpha2: "be" },
+      { id: 70,  name: "Bosnia & Herzegovina", region: "Europe",          alpha2: "ba" },
+      { id: 191, name: "Croatia",              region: "Europe",          alpha2: "hr" },
+      { id: 203, name: "Czech Republic",       region: "Europe",          alpha2: "cz" },
+      { id: 233, name: "Estonia",              region: "Europe",          alpha2: "ee" },
+      { id: 246, name: "Finland",              region: "Europe",          alpha2: "fi" },
+      { id: 250, name: "France",               region: "Europe",          alpha2: "fr" },
+      { id: 276, name: "Germany",              region: "Europe",          alpha2: "de" },
+      { id: 300, name: "Greece",               region: "Europe",          alpha2: "gr" },
+      { id: 348, name: "Hungary",              region: "Europe",          alpha2: "hu" },
+      { id: 380, name: "Italy",                region: "Europe",          alpha2: "it" },
+      { id: 428, name: "Latvia",               region: "Europe",          alpha2: "lv" },
+      { id: 440, name: "Lithuania",            region: "Europe",          alpha2: "lt" },
+      { id: 492, name: "Monaco",               region: "Europe",          alpha2: "mc" },
+      { id: 499, name: "Montenegro",           region: "Europe",          alpha2: "me" },
+      { id: 528, name: "Netherlands",          region: "Europe",          alpha2: "nl" },
+      { id: 578, name: "Norway",               region: "Europe",          alpha2: "no" },
+      { id: 616, name: "Poland",               region: "Europe",          alpha2: "pl" },
+      { id: 620, name: "Portugal",             region: "Europe",          alpha2: "pt" },
+      { id: 703, name: "Slovakia",             region: "Europe",          alpha2: "sk" },
+      { id: 724, name: "Spain",                region: "Europe",          alpha2: "es" },
+      { id: 752, name: "Sweden",               region: "Europe",          alpha2: "se" },
+      { id: 756, name: "Switzerland",          region: "Europe",          alpha2: "ch" },
+      { id: 792, name: "Turkey",               region: "Europe / Asia",   alpha2: "tr" },
+      { id: 826, name: "United Kingdom",       region: "Europe",          alpha2: "gb" },
+      { id: 336, name: "Vatican City",         region: "Europe",          alpha2: "va" },
+      { id: 32,  name: "Argentina",            region: "South America",   alpha2: "ar" },
+      { id: 76,  name: "Brazil",               region: "South America",   alpha2: "br" },
+      { id: 152, name: "Chile",                region: "South America",   alpha2: "cl" },
+      { id: 170, name: "Colombia",             region: "South America",   alpha2: "co" },
+      { id: 858, name: "Uruguay",              region: "South America",   alpha2: "uy" },
+      { id: 116, name: "Cambodia",             region: "Asia",            alpha2: "kh" },
+      { id: 156, name: "China",                region: "Asia",            alpha2: "cn" },
+      { id: 360, name: "Indonesia",            region: "Asia",            alpha2: "id" },
+      { id: 376, name: "Israel",               region: "Asia",            alpha2: "il" },
+      { id: 392, name: "Japan",                region: "Asia",            alpha2: "jp" },
+      { id: 418, name: "Laos",                 region: "Asia",            alpha2: "la" },
+      { id: 458, name: "Malaysia",             region: "Asia",            alpha2: "my" },
+      { id: 462, name: "Maldives",             region: "Asia",            alpha2: "mv" },
+      { id: 104, name: "Myanmar",              region: "Asia",            alpha2: "mm" },
+      { id: 408, name: "North Korea",          region: "Asia",            alpha2: "kp" },
+      { id: 608, name: "Philippines",          region: "Asia",            alpha2: "ph" },
+      { id: 702, name: "Singapore",            region: "Asia",            alpha2: "sg" },
+      { id: 410, name: "South Korea",          region: "Asia",            alpha2: "kr" },
+      { id: 158, name: "Taiwan",               region: "Asia",            alpha2: "tw" },
+      { id: 764, name: "Thailand",             region: "Asia",            alpha2: "th" },
+      { id: 784, name: "United Arab Emirates", region: "Asia",            alpha2: "ae" },
+      { id: 704, name: "Vietnam",              region: "Asia",            alpha2: "vn" },
+      { id: 840, name: "United States",        region: "North America",   alpha2: "us", home: true },
+      { id: 124, name: "Canada",               region: "North America",   alpha2: "ca" },
+      { id: 214, name: "Dominican Republic",   region: "Caribbean",       alpha2: "do" },
+      { id: 332, name: "Haiti",                region: "Caribbean",       alpha2: "ht" },
+      { id: 340, name: "Honduras",             region: "Central America", alpha2: "hn" },
+      { id: 484, name: "Mexico",               region: "North America",   alpha2: "mx" },
+      { id: 44,  name: "Bahamas",              region: "Caribbean",       alpha2: "bs" },
+    ];
+
+    const byId = new Map(VISITED.map(c => [c.id, c]));
+    const visitedIds = new Set(VISITED.map(c => c.id));
+
+    function flag(a2) {
+      return [...a2.toUpperCase()].map(c =>
+        String.fromCodePoint(0x1F1E6 - 65 + c.charCodeAt(0))
+      ).join('');
+    }
+
+    const wrap  = document.getElementById('wm-map');
+    const W     = wrap.clientWidth  || window.innerWidth;
+    const H     = wrap.clientHeight || 480;
+
+    const svg = d3.select('#wm-map').append('svg')
+      .attr('width', W).attr('height', H);
+
+    const projection = d3.geoNaturalEarth1()
+      .scale(Math.min(W / 5.8, H / 3.0))
+      .translate([W / 2, H / 2 + 16]);
+
+    const path = d3.geoPath().projection(projection);
+    const graticule = d3.geoGraticule();
+    const g = svg.append('g');
+
+    g.append('path').datum({ type: 'Sphere' })
+      .attr('class', 'wm-sphere').attr('d', path);
+
+    g.append('path').datum(graticule())
+      .attr('class', 'wm-graticule').attr('d', path);
+
+    const tooltip = document.getElementById('wm-tooltip');
+
+    d3.json('countries-110m.json').then(world => {
+      const features = topojson.feature(world, world.objects.countries).features;
+
+      g.selectAll('.wm-country')
+        .data(features).join('path')
+        .attr('class', d => {
+          const id = +d.id;
+          if (id === 840) return 'wm-country wm-home';
+          if (visitedIds.has(id)) return 'wm-country wm-visited';
+          return 'wm-country wm-unvisited';
+        })
+        .attr('d', path)
+        .on('mousemove', function(event, d) {
+          const info = byId.get(+d.id);
+          if (!info) return;
+          document.getElementById('wm-tt-flag').textContent = flag(info.alpha2);
+          document.getElementById('wm-tt-name').textContent = info.name;
+          document.getElementById('wm-tt-region').textContent = info.home ? '🏠 Home Base' : info.region;
+          const rect = wrap.getBoundingClientRect();
+          let x = event.clientX - rect.left + 14;
+          let y = event.clientY - rect.top  - 14;
+          if (x + 160 > W) x = event.clientX - rect.left - 160;
+          if (y + 80  > H) y = event.clientY - rect.top  - 80;
+          tooltip.style.left = x + 'px';
+          tooltip.style.top  = y + 'px';
+          tooltip.classList.add('show');
+        })
+        .on('mouseleave', () => tooltip.classList.remove('show'))
+        .on('click', (e, d) => {
+          const info = byId.get(+d.id);
+          if (!info) return;
+          window.location.href = `country.html?name=${encodeURIComponent(info.name)}&alpha2=${info.alpha2}&region=${encodeURIComponent(info.region)}`;
+        });
+
+      g.append('path')
+        .datum(topojson.mesh(world, world.objects.countries, (a, b) => a !== b))
+        .attr('class', 'wm-border').attr('d', path);
+    });
+
+    // Zoom + pan
+    const zoom = d3.zoom().scaleExtent([0.8, 8])
+      .on('zoom', e => g.attr('transform', e.transform));
+    svg.call(zoom);
+  })();
+  </script>
+
+</body>
+</html>

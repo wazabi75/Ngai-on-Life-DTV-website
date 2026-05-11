@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Country — Ngai on Life</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #141C2B;
+      --navy-mid: #1A2438;
+      --orange: #F5924E;
+      --orange-dark: #C96B2A;
+      --gold: #D4A853;
+      --peach: #FDF0E6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px;
+      background: rgba(11,20,35,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      z-index: 200;
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 18px; font-weight: 700; letter-spacing: -0.025em;
+      text-decoration: none; color: #fff;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .logo .on { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .logo .life { color: var(--orange); font-style: italic; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+
+    .nav-btn {
+      font-size: 12px; font-weight: 500; text-decoration: none;
+      padding: 7px 18px; border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .nav-btn-ghost {
+      color: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav-btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+    .nav-btn-solid {
+      background: var(--orange); color: #fff;
+      border: 1px solid var(--orange);
+    }
+    .nav-btn-solid:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh; min-height: 600px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(11,20,35,1) 0%,
+        rgba(11,20,35,0.6) 40%,
+        rgba(11,20,35,0.2) 70%,
+        transparent 100%
+      );
+    }
+
+    .hero-tint {
+      position: absolute; inset: 0;
+      mix-blend-mode: multiply;
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative; z-index: 10;
+      padding: 0 64px 64px;
+      max-width: 900px;
+    }
+
+    .hero-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 400; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      margin-bottom: 16px;
+    }
+    .hero-breadcrumb a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .hero-breadcrumb a:hover { color: var(--orange); }
+    .hero-breadcrumb span { opacity: 0.4; }
+
+    .hero-flag {
+      font-size: 52px; line-height: 1;
+      margin-bottom: 12px; display: block;
+      filter: drop-shadow(0 2px 12px rgba(0,0,0,0.4));
+    }
+
+    .hero-region {
+      display: inline-block;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--orange);
+      border: 1px solid rgba(245,146,78,0.35);
+      border-radius: 4px; padding: 3px 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--orange);
+      display: block;
+    }
+
+    .hero-tagline {
+      font-size: 16px; font-weight: 300; line-height: 1.65;
+      color: rgba(255,255,255,0.6); max-width: 480px;
+    }
+
+    /* SCROLL INDICATOR */
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .scroll-hint span { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--orange), transparent);
+      animation: scrollAnim 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollAnim {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.4; }
+    }
+
+    /* CONTENT AREA */
+    .content-area {
+      background: var(--navy);
+      min-height: 100vh;
+      padding-top: 0;
+    }
+
+    /* TABS */
+    .tabs-bar {
+      position: sticky; top: 60px; z-index: 100;
+      background: rgba(11,20,35,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center;
+      padding: 0 64px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.4);
+      padding: 16px 20px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: rgba(255,255,255,0.7); }
+    .tab-btn.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+    /* TAB PANELS */
+    .tab-panel { display: none; padding: 56px 64px; }
+    .tab-panel.active { display: block; }
+
+    /* SECTION TITLES */
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: 32px; font-weight: 700; letter-spacing: -0.03em;
+      color: #fff; margin-bottom: 6px;
+    }
+    .section-title em { font-style: italic; color: var(--orange); }
+    .section-sub {
+      font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.45);
+      margin-bottom: 40px; line-height: 1.6;
+    }
+
+    /* VIDEOS */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .video-card {
+      background: var(--navy-mid);
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,146,78,0.15);
+    }
+
+    .video-thumb {
+      position: relative; aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+
+    .video-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .video-card:hover .video-thumb img { transform: scale(1.04); }
+
+    .video-thumb-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,20,35,0.8) 0%, transparent 60%);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .play-btn {
+      width: 52px; height: 52px;
+      background: rgba(245,146,78,0.9);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 4px 20px rgba(245,146,78,0.4);
+    }
+    .video-card:hover .play-btn { transform: scale(1.1); background: var(--orange); }
+
+    /* Instagram Reel embed card */
+    .instagram-embed-card {
+      background: var(--navy-mid);
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .instagram-embed-card .instagram-embed-inner {
+      /* Let the blockquote/iframe size itself */
+      display: flex; justify-content: center;
+      background: #fff;
+    }
+    .instagram-embed-card .instagram-embed-inner blockquote.instagram-media {
+      margin: 0 !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .ig-label { color: #e6683c; }
+
+    .video-info { padding: 18px 20px 20px; }
+    .video-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 8px;
+    }
+    .video-title {
+      font-family: 'Fraunces', serif;
+      font-size: 17px; font-weight: 700; letter-spacing: -0.02em;
+      color: #fff; margin-bottom: 6px; line-height: 1.3;
+    }
+    .video-desc {
+      font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    .coming-soon-banner {
+      border: 1px dashed rgba(245,146,78,0.25);
+      border-radius: 10px;
+      padding: 32px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .coming-soon-banner .csb-icon { font-size: 32px; margin-bottom: 12px; }
+    .coming-soon-banner .csb-title {
+      font-family: 'Fraunces', serif;
+      font-size: 20px; font-weight: 700; color: rgba(255,255,255,0.6);
+      margin-bottom: 6px;
+    }
+    .coming-soon-banner .csb-sub {
+      font-size: 13px; color: rgba(255,255,255,0.3); font-weight: 300;
+    }
+
+    /* PHOTOS */
+    .photo-masonry {
+      columns: 3; column-gap: 16px;
+    }
+    @media (max-width: 900px) { .photo-masonry { columns: 2; } }
+
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--navy-mid);
+    }
+
+    .photo-item img {
+      width: 100%; display: block;
+      transition: transform 0.4s ease;
+    }
+    .photo-item:hover img { transform: scale(1.04); }
+
+    .photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,20,35,0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      display: flex; align-items: flex-end; padding: 16px;
+    }
+    .photo-item:hover .photo-overlay { opacity: 1; }
+
+    .photo-caption {
+      font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85);
+      letter-spacing: 0.02em;
+    }
+
+    /* GUIDE */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 900px) { .guide-grid { grid-template-columns: 1fr; } }
+
+    .guide-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+    .guide-card:hover { border-color: rgba(245,146,78,0.2); }
+
+    .guide-card-icon {
+      width: 40px; height: 40px;
+      background: rgba(245,146,78,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 16px;
+    }
+    .guide-card-title {
+      font-family: 'Fraunces', serif;
+      font-size: 20px; font-weight: 700; letter-spacing: -0.025em;
+      color: #fff; margin-bottom: 12px;
+    }
+    .guide-card-body {
+      font-size: 14px; font-weight: 300; line-height: 1.75;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .guide-tips {
+      background: rgba(245,146,78,0.06);
+      border: 1px solid rgba(245,146,78,0.15);
+      border-radius: 14px; padding: 28px;
+      margin-top: 8px;
+    }
+    .guide-tips-title {
+      font-family: 'Fraunces', serif;
+      font-size: 18px; font-weight: 700; color: var(--orange);
+      margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+    }
+    .guide-tip {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(245,146,78,0.08);
+      font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.6); line-height: 1.6;
+    }
+    .guide-tip:last-child { border-bottom: none; }
+    .guide-tip-num {
+      font-family: 'Fraunces', serif;
+      font-size: 12px; font-weight: 700; color: var(--orange);
+      background: rgba(245,146,78,0.1);
+      width: 24px; height: 24px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* FOOTER */
+    .page-footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 40px 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 16px; font-weight: 700; color: rgba(255,255,255,0.4);
+      text-decoration: none; letter-spacing: -0.02em;
+    }
+    .footer-nav { display: flex; gap: 24px; }
+    .footer-nav a {
+      font-size: 12px; color: rgba(255,255,255,0.3); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--orange); }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+      display: none; align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 8px; }
+    .lb-close {
+      position: absolute; top: 24px; right: 24px;
+      background: none; border: none; color: rgba(255,255,255,0.6);
+      font-size: 28px; cursor: pointer;
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <a href="index.html" class="logo">
+      Ngai <span class="on">on</span> <span class="life">Life</span>
+    </a>
+    <div class="nav-right">
+      <a href="map.html" class="nav-btn nav-btn-ghost">← World Map</a>
+      <a href="index.html" class="nav-btn nav-btn-solid">Work With Me</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-tint" id="hero-tint"></div>
+
+    <div class="hero-content">
+      <div class="hero-breadcrumb">
+        <a href="map.html">World Map</a>
+        <span>/</span>
+        <span id="hero-region-bc">Region</span>
+        <span>/</span>
+        <span id="hero-name-bc">Country</span>
+      </div>
+      <span class="hero-flag" id="hero-flag">🌍</span>
+      <div class="hero-region" id="hero-region-tag">Region</div>
+      <h1 class="hero-title">
+        <span id="hero-name-1">Country</span>
+        <em id="hero-name-2">adventures.</em>
+      </h1>
+      <p class="hero-tagline" id="hero-tagline">Stories, guides, and memories from this incredible destination.</p>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content-area">
+
+    <!-- Tabs -->
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-tab="videos">📹 Videos</button>
+      <button class="tab-btn" data-tab="photos">📷 Photos</button>
+      <button class="tab-btn" data-tab="guide">🗺 Travel Guide</button>
+    </div>
+
+    <!-- VIDEOS tab -->
+    <div class="tab-panel active" id="tab-videos">
+      <div class="fade-up">
+        <div class="section-title">Watch the <em>journey</em></div>
+        <div class="section-sub" id="vid-sub">Video content from this destination coming soon.</div>
+      </div>
+      <div class="video-grid fade-up" id="video-grid"></div>
+      <div class="coming-soon-banner fade-up">
+        <div class="csb-icon">🎬</div>
+        <div class="csb-title">More videos coming soon</div>
+        <div class="csb-sub">Subscribe to the channel to stay updated</div>
+      </div>
+    </div>
+
+    <!-- PHOTOS tab -->
+    <div class="tab-panel" id="tab-photos">
+      <div class="fade-up">
+        <div class="section-title">Through the <em>lens</em></div>
+        <div class="section-sub" id="photo-sub">A visual story of this destination.</div>
+      </div>
+      <div class="photo-masonry fade-up" id="photo-masonry"></div>
+    </div>
+
+    <!-- GUIDE tab -->
+    <div class="tab-panel" id="tab-guide">
+      <div class="fade-up">
+        <div class="section-title">Travel <em>guide</em></div>
+        <div class="section-sub" id="guide-sub">Everything you need to plan your trip.</div>
+      </div>
+      <div class="guide-grid fade-up" id="guide-grid"></div>
+      <div class="guide-tips fade-up" id="guide-tips"></div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <a href="index.html" class="footer-logo">Ngai on Life</a>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="map.html">World Map</a>
+      <a href="index.html#newsletter">Newsletter</a>
+    </nav>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lb-close">✕</button>
+    <img src="" alt="" id="lb-img">
+  </div>
+
+  <script>
+    // ── PARSE URL ─────────────────────────────────────────────────────────────
+    const params = new URLSearchParams(location.search);
+    const NAME   = params.get("name")   || "This Country";
+    const ALPHA2 = params.get("alpha2") || "us";
+    const REGION = params.get("region") || "World";
+
+    // Flag emoji
+    function flag(a2) {
+      return [...a2.toUpperCase()].map(c =>
+        String.fromCodePoint(0x1F1E6 - 65 + c.charCodeAt(0))
+      ).join('');
+    }
+
+    // Tint colors per region
+    const regionTints = {
+      "Africa":          "#B85C38",
+      "Oceania":         "#2D6A9F",
+      "Europe":          "#4A3D8F",
+      "South America":   "#2D8A5F",
+      "Asia":            "#8A4A2D",
+      "North America":   "#2D5A8A",
+      "Caribbean":       "#2D8A7A",
+      "Central America": "#5A8A2D",
+      "Europe / Asia":   "#6A3D8A",
+    };
+
+    const tint = regionTints[REGION] || "#F5924E";
+
+    // Placeholder image dims (varied per slot)
+    const heroW = 1440, heroH = 900;
+
+    // ── HERO ──────────────────────────────────────────────────────────────────
+    document.title = `${NAME} — Ngai on Life`;
+    document.getElementById("hero-flag").textContent = flag(ALPHA2);
+    document.getElementById("hero-region-bc").textContent = REGION;
+    document.getElementById("hero-name-bc").textContent  = NAME;
+    document.getElementById("hero-region-tag").textContent = REGION;
+    document.getElementById("hero-name-1").textContent   = NAME;
+    document.getElementById("hero-tagline").textContent  =
+      `Stories, guides, and memories from ${NAME} — one of my favourite destinations on the planet.`;
+
+    // Hero background (placehold.co)
+    const heroBg = document.getElementById("hero-bg");
+    heroBg.style.backgroundImage = `url('https://placehold.co/${heroW}x${heroH}/${tint.replace('#','')}/FFFFFF?text=${encodeURIComponent(NAME)}')`;
+
+    // Tint overlay
+    document.getElementById("hero-tint").style.background = tint;
+
+    // ── VIDEO CARDS ───────────────────────────────────────────────────────────
+    document.getElementById("vid-sub").textContent =
+      `Immersive video content from ${NAME}. Click to watch.`;
+
+    const videoData = [
+      { label: "Vlog",        title: `${NAME} in 48 Hours`,            desc: "A whirlwind tour of the highlights — food, culture, and hidden gems." },
+      { label: "Mini Doc",    title: `The Soul of ${NAME}`,            desc: "Going deeper into what makes this place truly unforgettable." },
+      { label: "Travel Tips", title: `What I Wish I Knew Before ${NAME}`, desc: "Honest advice and hard-learned lessons from my trip." },
+    ];
+
+    // Country-specific Instagram Reels
+    const countryReels = {
+      "id": [
+        {
+          instagramUrl: "https://www.instagram.com/p/DSS89PLkgZ8/",
+          hotelUrl: "https://seminyak.hotelindigo.com/",
+          title: "Hotel Indigo Seminyak",
+          desc: "A stunning boutique hotel in the heart of Seminyak, Bali — where local artistry meets contemporary luxury.",
+        },
+      ],
+    };
+
+    const thumbColors = ["1E3A5F", "3D2A1A", "1A3D2A"];
+
+    const vGrid = document.getElementById("video-grid");
+
+    // Render Instagram Reel cards first (country-specific)
+    const reels = countryReels[ALPHA2] || [];
+    reels.forEach(reel => {
+      const card = document.createElement("div");
+      card.className = "instagram-embed-card";
+      card.innerHTML = `
+        <div class="instagram-embed-inner">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="${reel.instagramUrl}"
+            data-instgrm-version="14">
+          </blockquote>
+        </div>
+        <div class="video-info">
+          <div class="video-label ig-label">Instagram Reel &nbsp;·&nbsp; Bali</div>
+          <div class="video-title">${reel.title}</div>
+          <div class="video-desc">${reel.desc}</div>
+        </div>
+      `;
+      vGrid.appendChild(card);
+    });
+
+    // Load Instagram embed.js if any reels are present
+    if (reels.length > 0) {
+      const s = document.createElement("script");
+      s.src = "https://www.instagram.com/embed.js";
+      s.async = true;
+      document.body.appendChild(s);
+    }
+
+    videoData.forEach((v, i) => {
+      const card = document.createElement("div");
+      card.className = "video-card";
+      card.innerHTML = `
+        <div class="video-thumb">
+          <img src="https://placehold.co/480x270/${thumbColors[i]}/FFFFFF?text=${encodeURIComponent(v.title)}" alt="${v.title}" loading="lazy">
+          <div class="video-thumb-overlay">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="white">
+                <path d="M5 3.5l10 5.5-10 5.5V3.5z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-label">${v.label}</div>
+          <div class="video-title">${v.title}</div>
+          <div class="video-desc">${v.desc}</div>
+        </div>
+      `;
+      vGrid.appendChild(card);
+    });
+
+    // ── PHOTO MASONRY ─────────────────────────────────────────────────────────
+    document.getElementById("photo-sub").textContent =
+      `A visual journey through ${NAME} — the people, places, and moments that made it special.`;
+
+    const photoDims = [
+      [600,400], [600,750], [600,450], [600,800], [600,420], [600,560], [600,680], [600,380], [600,500]
+    ];
+    const photoCaptions = [
+      "Golden hour", "Street life", "Local cuisine", "Hidden corners",
+      "Architecture", "The people", "Nature", "Markets", "Sunsets",
+    ];
+    const photoColors = ["1E2A3B","2A1E3B","1E3B2A","3B2A1E","1E3A5F","3B1E2A","2A3B1E","1A2A3B","3A1E2A"];
+
+    const masonry = document.getElementById("photo-masonry");
+    photoDims.forEach(([w, h], i) => {
+      const item = document.createElement("div");
+      item.className = "photo-item";
+      const imgSrc = `https://placehold.co/${w}x${h}/${photoColors[i]}/FFFFFF?text=${encodeURIComponent(photoCaptions[i])}`;
+      item.innerHTML = `
+        <img src="${imgSrc}" alt="${photoCaptions[i]}" loading="lazy">
+        <div class="photo-overlay">
+          <span class="photo-caption">${photoCaptions[i]}</span>
+        </div>
+      `;
+      item.addEventListener("click", () => openLightbox(imgSrc));
+      masonry.appendChild(item);
+    });
+
+    // ── GUIDE ─────────────────────────────────────────────────────────────────
+    document.getElementById("guide-sub").textContent =
+      `My honest, first-hand guide to ${NAME} — where to stay, what to eat, and how to get around.`;
+
+    const guideCards = [
+      { icon: "🏨", title: "Where to Stay", body: `${NAME} offers a range of accommodation for every budget. From boutique guesthouses in the old town to luxury resorts, there's something for everyone. I personally recommend staying close to the city centre for your first trip.` },
+      { icon: "🍽", title: "What to Eat", body: `The food scene in ${NAME} is exceptional. Don't miss the local street food — it's often the best meal you'll have. Be adventurous and try dishes you've never heard of. Your palate will thank you.` },
+      { icon: "🚌", title: "Getting Around", body: `Public transport in ${NAME} is surprisingly good. Ride-hailing apps work well in cities, and intercity buses are affordable and frequent. Renting a car gives you freedom to explore the countryside.` },
+      { icon: "💡", title: "Need to Know", body: `Check visa requirements well in advance. The local currency is preferred for smaller purchases. Learn a few phrases in the local language — locals genuinely appreciate the effort.` },
+    ];
+
+    const gGrid = document.getElementById("guide-grid");
+    guideCards.forEach(card => {
+      const el = document.createElement("div");
+      el.className = "guide-card";
+      el.innerHTML = `
+        <div class="guide-card-icon">${card.icon}</div>
+        <div class="guide-card-title">${card.title}</div>
+        <div class="guide-card-body">${card.body}</div>
+      `;
+      gGrid.appendChild(el);
+    });
+
+    // Tips
+    const tips = [
+      `Visit ${NAME} in shoulder season for fewer crowds and lower prices.`,
+      "Always carry cash — not everywhere accepts cards.",
+      "Book popular attractions in advance to avoid disappointment.",
+      "Respect local customs and dress codes, especially at religious sites.",
+      "Try to stay in locally-owned guesthouses — it benefits the community directly.",
+    ];
+
+    const tipsEl = document.getElementById("guide-tips");
+    tipsEl.innerHTML = `
+      <div class="guide-tips-title">
+        <span>✦</span> Top Tips for ${NAME}
+      </div>
+      ${tips.map((t, i) => `
+        <div class="guide-tip">
+          <div class="guide-tip-num">${i + 1}</div>
+          <div>${t}</div>
+        </div>
+      `).join('')}
+    `;
+
+    // ── TABS ──────────────────────────────────────────────────────────────────
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        // Re-trigger fade-ups in new panel
+        triggerFadeUps();
+      });
+    });
+
+    // ── LIGHTBOX ──────────────────────────────────────────────────────────────
+    const lightbox = document.getElementById("lightbox");
+    const lbImg    = document.getElementById("lb-img");
+
+    function openLightbox(src) {
+      lbImg.src = src;
+      lightbox.classList.add("open");
+    }
+
+    document.getElementById("lb-close").addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    // ── FADE UPS ──────────────────────────────────────────────────────────────
+    function triggerFadeUps() {
+      const els = document.querySelectorAll(".fade-up:not(.in)");
+      els.forEach((el, i) => {
+        setTimeout(() => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight) el.classList.add("in");
+        }, i * 80);
+      });
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+    setTimeout(triggerFadeUps, 100);
+  </script>
+</body>
+</html>
